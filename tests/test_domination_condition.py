@@ -6,10 +6,21 @@ from axiom.graphs import from_edges, random_cubic
 from axiom.solver import solve
 from axiom.target_search import find_target
 from explore_domination import analyze
-from explore_domination_condition import dominating_at_size, is_dominating, isomorphic
+from explore_domination_condition import dominating_at_size, dominating_at_most, is_dominating, isomorphic
 
 
 class TestDominationCondition(unittest.TestCase):
+    def test_domination_is_not_upward_closed(self):
+        graph = from_edges(4, [(0,1),(1,2),(2,0),(0,3)])
+        self.assertTrue(is_dominating(graph, [0,1,2]))
+        self.assertFalse(is_dominating(graph, [0,1,2,3]))
+        self.assertIsNotNone(dominating_at_most(graph, 4))
+        cubic = random_cubic(10, 67)
+        self.assertEqual(len(solve(cubic)), 6)
+        self.assertTrue(is_dominating(cubic, [0,1,2,3,9]))
+        self.assertIsNone(dominating_at_size(cubic, 6))
+        self.assertEqual(len(dominating_at_most(cubic, 6)), 5)
+
     def test_isomorphism(self):
         k33 = from_edges(6, [(a, b) for a in range(3) for b in range(3, 6)])
         prism = from_edges(6, [(0,1),(1,2),(2,0),(3,4),(4,5),(5,3),

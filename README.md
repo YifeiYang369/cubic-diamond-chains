@@ -125,6 +125,10 @@ seeds, not an exhaustive census. The literature search does not establish
 novelty of the H(k) refinement.
 
 The [domination-gap exploration](docs/domination_condition.md) records a
-candidate condition for connected graphs, a counterexample without
-connectivity, and independently checked fixed-seed samples. This is not a
-proof of the candidate.
+connected counterexample refuting the previously proposed condition, a
+correction to an earlier search error, and independently checked fixed-seed
+samples.
+
+Catalog-wide screening through order 18 and its provenance are described in
+the same note. The explicit counterexample can also be checked independently
+with `python verify_connected_counterexample.py`.

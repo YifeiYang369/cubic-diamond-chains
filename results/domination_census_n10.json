@@ -1,0 +1,7 @@
+{
+  "source": "https://houseofgraphs.org/data/cubics/cub10.g6",
+  "sha256": "0c3182bcbbfdc38fc7b84f3a1ac510834c3064524db00afeac212a3292f17c7b",
+  "records": 19,
+  "strict_gap": 1,
+  "bad_maximum": 0
+}
