@@ -1,6 +1,8 @@
 import unittest
 from itertools import combinations
 from exhaustive_small import cubic_graphs
+from axiom.families import diamond_necklace, h_graph
+from axiom.graphs import connected
 from axiom.graphs import from_edges, random_cubic
 from axiom.solver import solve, valid
 from axiom.bruteforce import brute
@@ -34,6 +36,19 @@ class TestSolver(unittest.TestCase):
         petersen=from_edges(10,[(i,(i+1)%5) for i in range(5)]+[(i,i+5) for i in range(5)]+[(i+5,(i+2)%5+5) for i in range(5)])
         for g in (cube,petersen):
             s=solve(g); self.assertTrue(valid(g,s)); self.assertEqual(len(s),len(brute(g)))
+    def test_published_families(self):
+        cases=[(diamond_necklace(k),4*k,3*k) for k in range(2,5)]
+        cases += [(h_graph(k),16+4*k,10+2*k) for k in (1,2)]
+        for graph,n,expected in cases:
+            self.assertEqual(len(graph),n)
+            self.assertTrue(connected(graph))
+            self.assertTrue(all(len(ns)==3 for ns in graph))
+            answer=solve(graph)
+            self.assertTrue(valid(graph,answer))
+            self.assertEqual(len(answer),expected)
+        self.assertEqual(len(brute(h_graph(1))),12)
+        with self.assertRaises(ValueError): diamond_necklace(1)
+        with self.assertRaises(ValueError): h_graph(0)
     def test_invalid(self):
         with self.assertRaises(ValueError): solve([{0}])
         self.assertFalse(valid([{1},{0}],[0,0]))

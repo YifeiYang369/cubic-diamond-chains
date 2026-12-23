@@ -21,6 +21,7 @@ Python 3.10 or later is required; there are no third-party dependencies. From th
 python -m unittest discover -s tests -v
 python run_experiment.py
 python exhaustive_small.py
+python structured_experiment.py
 ```
 
 The random experiment writes `results/random_cubic.csv` and `results/environment.json`. Each CSV row includes the complete edge set, seed, connectivity, exact optimum, and a vertex-set witness. A Boolean field records whether the result was independently checked by brute force.
@@ -50,3 +51,12 @@ The tests also compare the two solvers on every simple graph with at most five v
 ## Next steps
 
 Reproduce published connected-graph datasets and verify their generation coverage; add known extremal families and examples with bridges, short cycles, and high girth; explore independently verifiable integer-programming or SAT certificates; and preserve complete instances and cross-checks for any anomalies. Conduct a fresh systematic literature review and independent assessment before considering publication.
+
+## Round three: published structured benchmarks
+
+`structured_experiment.py` constructs two previously studied connected cubic families and writes complete edge lists, witnesses and exact results to `results/structured.csv`:
+
+- Diamond necklaces N_k for 2 ≤ k ≤ 6, as defined in [Henning et al., Section 4.1, Observation 8](https://arxiv.org/pdf/1406.0606). The published formula c_ind(N_k) = 3k agrees with all five computations.
+- H(k) for k = 1, 2, from [Knor, Sedlar and Škrekovski, Definition 5](https://arxiv.org/html/2608.17851). Their theorem gives c_ind(H(k)) = n/2 + 2; the computations return 12 and 14 respectively. These graphs are known counterexamples to two different domination conjectures, not to the n/2 conjecture. This experiment does not compute domination numbers.
+
+All seven instances have validated witnesses, and those of order at most 20 were also checked by the independent subset enumerator. The 24-vertex instances were checked against the published exact formula, not independently brute-forced. These are benchmark reproductions, not new results. The implementation of each family is a transcription of its published definition and remains subject to transcription error; explicit edge lists are stored for inspection.
