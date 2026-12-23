@@ -12,10 +12,15 @@ The review rechecked the construction and the three tail case counts against the
 
 ## Remaining proof obligations
 
-1. Define H(k) and induced 2-regular sets as Lean objects and show the 14 local variables satisfy the encoded tail constraints.
-2. Formalize, or independently verify, the paper's prefix state and potential lemmas for all k.
-3. Prove in Lean that no first-cap or claw-layer vertex can be bad, so any bad vertex lies in the tail.
+1. Define H(k) and induced 2-regular sets as Lean objects, then show that its finite cap, layers and tail satisfy the respective local constraints and linking conditions.
+2. Connect the Lean-checked abstract initial state, layer transitions and telescoping bound to the finite H(k) graph and its selected vertex count.
+3. Connect the Lean-checked local cap/layer exclusions and conditional finite-chain induction to the finite H(k) graph, proving that any bad vertex lies in the tail.
 4. Formalize the explicit 2k+9 construction, its size, induced degrees and bad vertex; connect the already published upper optimum to the maximum-set corollary.
 5. Obtain external human review and conduct a comprehensive novelty search. Existing proofs may already imply the claimed result; a useful publication may require a broader theorem.
 
 The Lean results are conditional lemmas, not a complete formal proof of the graph theorem.
+
+
+## Further Lean progress
+
+`lean/Layer.lean` checks the cap's initial state and all five local transition cases from the bit and degree assumptions, including the potential inequality. It checks both cap-centre exclusions, three cap-strand exclusions, all three internal strand exclusions and the claw-centre exclusion. A separate induction propagates the state and no-bad property along any linked finite or infinite chain satisfying the stated local assumptions. These results do not yet establish that an arbitrary finite H(k) graph satisfies those assumptions, nor do they prove the attainable lower bound. The original graph theorem remains unverified in Lean.

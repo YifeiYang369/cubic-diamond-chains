@@ -97,3 +97,7 @@ A separate blockwise verifier (`verify_h_independent.py`) independently enumerat
 ## Round seven: self-audit and partial Lean verification
 
 The [self-audit](docs/self_audit.md) separates the published assumptions, checked tail cases, construction and remaining obligations. `lean/Axiom.lean`, pinned to Lean 4.8.0, proves all 11 tail cases and a general telescoping lemma under explicit hypotheses. The graph, prefix exclusion and attaining construction are not yet formalized, so this is not a complete Lean verification of the all-k theorem. See [Lean instructions](lean/README.md).
+
+## Round eight: Lean checks for the layered prefix
+
+`lean/Layer.lean` proves the local initial-state and P/Q/R transition rules, their potential inequality, and local bad-vertex exclusions from explicit 0/1 and degree hypotheses. It also proves propagation along a linked finite or infinite abstract chain. These are conditional results and are not yet connected to the finite H(k) graph; the full graph theorem and explicit construction remain to be formalized. See the updated [audit](docs/self_audit.md).
