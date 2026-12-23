@@ -101,3 +101,7 @@ The [self-audit](docs/self_audit.md) separates the published assumptions, checke
 ## Round eight: Lean checks for the layered prefix
 
 `lean/Layer.lean` proves the local initial-state and P/Q/R transition rules, their potential inequality, and local bad-vertex exclusions from explicit 0/1 and degree hypotheses. It also proves propagation along a linked finite or infinite abstract chain. These are conditional results and are not yet connected to the finite H(k) graph; the full graph theorem and explicit construction remain to be formalized. See the updated [audit](docs/self_audit.md).
+
+## Round nine: concrete adjacency and Lean bridges
+
+`lean/Graph.lean` defines concrete vertices and adjacency lists and checks an explicit 2k+9 witness, including distinctness and selected degrees. `lean/Bridge.lean` derives the local cap, layer and tail conditions from this representation, proves the prefix potential bound and the tail-bad upper bound for a sum of selection bits. The representation's equivalence to the published graph, the generic bad-vertex classification and bit-sum/cardinality correspondence remain open formal obligations. Run `python lean/check.py` with the pinned Lean toolchain; see [verification scope](lean/README.md).

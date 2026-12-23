@@ -24,3 +24,10 @@ The Lean results are conditional lemmas, not a complete formal proof of the grap
 ## Further Lean progress
 
 `lean/Layer.lean` checks the cap's initial state and all five local transition cases from the bit and degree assumptions, including the potential inequality. It checks both cap-centre exclusions, three cap-strand exclusions, all three internal strand exclusions and the claw-centre exclusion. A separate induction propagates the state and no-bad property along any linked finite or infinite chain satisfying the stated local assumptions. These results do not yet establish that an arbitrary finite H(k) graph satisfies those assumptions, nor do they prove the attainable lower bound. The original graph theorem remains unverified in Lean.
+
+
+## Concrete graph and bridge progress
+
+`lean/Graph.lean` uses an explicit validity predicate and adjacency list corresponding to the published construction, and proves that its witness list is duplicate-free, has size 2k+9, coincides with its selection predicate on valid vertices, has selected degree two, and has a bad vertex. `lean/Bridge.lean` connects arbitrary selections satisfying the concrete degree condition to the abstract cap, layer and tail facts. It proves an upper bound for the explicit sum of selection bits when the encoded tail-bad condition holds.
+
+The graph encoding has not been formally proved symmetric, simple, or equivalent to an independently specified version of Definition 5. Lean has not yet connected an arbitrary graph-theoretic bad vertex to exactly one of the local bad predicates, nor proved that the objective bit sum equals a generic finite-set cardinality. Consequently the general H(k) graph theorem remains incomplete in Lean despite these verified components.
