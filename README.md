@@ -132,3 +132,9 @@ samples.
 Catalog-wide screening through order 18 and its provenance are described in
 the same note. The explicit counterexample can also be checked independently
 with `python verify_connected_counterexample.py`.
+
+An [infinite connected diamond-chain family](docs/diamond_chain_theorem.md)
+has a computer-assisted proof of c_ind=11+3k and at least two bad vertices
+outside every maximum set. Its finite 18-vertex core lemma is independently
+enumerated by two implementations, but has not been formalized in Lean;
+novelty remains unverified.
