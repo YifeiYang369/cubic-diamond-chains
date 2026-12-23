@@ -136,5 +136,6 @@ with `python verify_connected_counterexample.py`.
 An [infinite connected diamond-chain family](docs/diamond_chain_theorem.md)
 has a computer-assisted proof of c_ind=11+3k and at least two bad vertices
 outside every maximum set. The [Lean verification](docs/diamond_chain_lean.md)
-checks the finite core and all-k local-equation encoding; an all-k equivalence
-to the graph definition remains to be formalized. Novelty remains unverified.
+now checks the all-k theorem for an explicit graph adjacency model, with a
+native-computation trust boundary. [Prior-work audit](docs/diamond_chain_novelty_audit.md)
+explains known related results and why originality remains unverified.

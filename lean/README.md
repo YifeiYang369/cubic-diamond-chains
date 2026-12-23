@@ -37,3 +37,18 @@ There is no `sorry`, `admit`, custom axiom, mathlib dependency, or `native_decid
 - `Properties.lean`: graph structural properties.
 - `General.lean`: unrestricted optimum and final corollary.
 - `GraphAudit.lean`: finite edge export for cross-checking.
+
+## Diamond-chain graph theorem
+
+`DiamondBridge.lean` proves `DiamondGraphBridge.complete_diamond_chain_theorem`
+for all k >= 0, directly for the adjacency function `diamondNeighbors`. It
+establishes the vertex count, distinct in-range neighbors, no loops, symmetry,
+connectedness, optimum 11+3k with an attaining selection, and two distinct
+bad vertices for every maximum selection. Its finite core proof in
+`DiamondCore.lean` uses `native_decide`, so this newer theorem depends on
+`Lean.ofReduceBool` and Lean's compiler in addition to the standard axioms.
+The earlier H(k) theorem described above does not use `native_decide`.
+
+`DiamondAudit.lean` and `DiamondCoreAudit.lean` support finite cross-checks
+against Python; see [the trust boundary](../docs/diamond_chain_lean.md) and
+[the targeted originality audit](../docs/diamond_chain_novelty_audit.md).

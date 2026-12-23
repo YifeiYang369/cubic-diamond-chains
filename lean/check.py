@@ -10,7 +10,7 @@ lean = os.environ.get("LEAN_EXE", "lean")
 with tempfile.TemporaryDirectory(prefix="axiom-lean-") as directory:
     env = os.environ.copy()
     env["LEAN_PATH"] = directory
-    for module in ("Axiom", "Layer", "Graph", "Bridge", "Completion", "Properties", "General", "GraphAudit", "DiamondCore", "DiamondTransfer", "DiamondAudit", "DiamondCoreAudit"):
+    for module in ("Axiom", "Layer", "Graph", "Bridge", "Completion", "Properties", "General", "GraphAudit", "DiamondCore", "DiamondTransfer", "DiamondAudit", "DiamondCoreAudit", "DiamondBridge"):
         subprocess.run([lean, "-o", str(Path(directory) / (module + ".olean")), module + ".lean"],
                        cwd=here, env=env, check=True)
     result = subprocess.run([lean, "--run", "GraphAudit.lean"], cwd=here, env=env,

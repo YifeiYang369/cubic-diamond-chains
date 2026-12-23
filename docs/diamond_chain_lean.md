@@ -17,6 +17,17 @@ bad core vertices. It proves the core admissibility condition from its local
 degree equations and the tile bound from a central vertex's degree equation.
 The construction of an attaining selection is also checked in Lean.
 
+`lean/DiamondBridge.lean` connects those constraints to the explicit
+`diamondNeighbors` adjacency list for **every** chain length. Its theorem
+`DiamondGraphBridge.complete_diamond_chain_theorem` proves that the numeric
+vertex list has 18+4k distinct entries; neighborhoods contain three distinct
+in-range vertices and no self-loop; adjacency is symmetric; every pair of
+vertices is connected by a path; every induced 2-regular selection has size
+at most 11+3k; a selection attaining that value exists; and every attaining
+selection has two distinct bad vertices. It quantifies over arbitrary Boolean
+selection functions on the numeric vertices. The count is the length of the
+filtered complete vertex list, and badness uses the actual adjacency list.
+
 Run `python lean/check.py` with the pinned toolchain (and `LEAN_EXE` set if
 Lean is not on PATH). The checker compiles these modules along with the older
 H(k) development. `DiamondAudit.lean` emits a separate numeric adjacency
@@ -31,14 +42,12 @@ cross-check of the intended interpretation, not a Lean equivalence proof.
 
 ## Trust and scope
 
-The compiled Lean theorem is an all-k statement about the **local equation
-encoding**. The repository does not yet contain a machine-checked proof that
-`chainRegular` and `badCount` are equivalent, for every k, to the graph-level
-definitions of induced degree and bad vertices for `diamondNeighbors` or the
-Python graph, nor a Lean proof that that graph is connected, cubic, simple and
-has the asserted vertex enumeration. These correspondences are described in
-the mathematical proof and checked on finite instances, but should not be
-presented as a completed graph-level formalization.
+The graph-level theorem concerns the explicit Lean definition
+`diamondNeighbors`. Its correspondence to the separate Python construction is
+checked for k=0,...,5, but is not proved in Lean for every k. Both descriptions
+are transcriptions of the construction in the project notes; the theorem is
+about the Lean graph regardless of the Python implementation. A reviewer
+should inspect the statement and construction, particularly the graph encoding.
 
 Lean reports `Lean.ofReduceBool` in the core-dependent theorems because
 `native_decide` uses compiled evaluation. This relies on the correctness of
@@ -46,4 +55,6 @@ Lean's compiler in addition to the kernel and standard axioms. The earlier
 H(k) formalization remains separate and does not use `native_decide`.
 The independent Python checks support the finite core result but share the
 same edge transcription and do not remove the compiler trust boundary.
-Originality and full literature coverage are unverified.
+Originality and full literature coverage are unverified; see
+`diamond_chain_novelty_audit.md` for prior work and a general bound that already
+implies part of the bad-vertex conclusion for sufficiently large k.
