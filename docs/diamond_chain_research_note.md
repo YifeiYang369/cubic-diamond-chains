@@ -94,6 +94,10 @@ records the table and histogram; a separate combinations-based implementation
 checks all 31,180 subsets of size at least 12 and all 31,824 subsets of size
 11. Both use the same transcribed edge list. Thus the implementations are
 independent in their enumeration methods but not in the graph input.
+The separate `audit_research_note.py` reads the edge list and the table from
+this note, compares the core with the literal Lean adjacency list and graph6
+encoding, and checks every subset of size at least 11. This is an internal
+cross-check and is not a substitute for independent mathematical review.
 
 **Proof of the theorem, conditional on the finite core lemma.** The core C is
 connected, its two boundary vertices have degree two, and all its other
@@ -126,8 +130,11 @@ deletion and insertion and obtain an increase of at least three in their
 setting. Neither that operation nor the idea of adding three vertices is
 claimed as new here. Erveš and Tepeh [2] prove c_ind(G) <= 3n/4 for cubic
 graphs and characterize equality. The value above is strictly below that
-bound, so their equality characterization alone does not provide the stated
-exact value. The H(j) graphs of Knor, Sedlar and Škrekovski [3] have 16+4j
+bound: after rounding, their upper bound is 13+3k, two above the value here.
+Their equality characterization alone does not provide the stated exact value.
+The claw-free hypothesis of the principal theorem in [1] also does not apply
+to F_k: vertices 4,2,5,6 induce a claw centered at 4. The H(j) graphs of
+Knor, Sedlar and Škrekovski [3] have 16+4j
 vertices, so no H(j) is isomorphic to an F_k, whose order is 2 modulo 4.
 This observation does not exclude equivalence to another family or an
 implication of a more general theorem.
@@ -148,6 +155,8 @@ has not been formally proved. Independent checking of the model, a broader
 literature review, and an assessment of the result's significance remain
 open. Details and reproducibility instructions are in `diamond_chain_lean.md`
 and `diamond_chain_novelty_audit.md`.
+The focused [literature and internal proof review](research_note_review.md)
+records the checked implications and remaining gaps.
 
 ## References
 
