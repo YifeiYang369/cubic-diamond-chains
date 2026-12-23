@@ -42,8 +42,8 @@ Run `python paper/check_core.py` with Python 3.10 or later. It examines every
 subset of size at least 11, checks the 11-vertex table, and checks T_0. Read
 the script and compare its edge list to the paper before relying on it. Run
 `python audit_research_note.py` from the complete repository to cross-check
-the LaTeX edge list, graph6, Lean core and table in the separate note. The
-paper's table should also be compared to the note and program output by eye.
+the LaTeX edge list and table, graph6, Lean core and table in the separate note.
+The rendered PDF should also be compared with its LaTeX source by eye.
 
 The full Lean verification uses Lean 4.8.0 and `python lean/check.py`. The
 graph-level theorem is in `lean/DiamondBridge.lean`; the finite check uses

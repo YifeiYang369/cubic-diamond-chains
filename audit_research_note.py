@@ -38,6 +38,11 @@ def check():
         assert ends not in latex_edges
         latex_edges.add(ends)
     assert len(tokens) == 27 and latex_edges == edges
+    table_block = latex.split(r"\begin{tabular}{l|l}", 1)[1].split(r"\end{tabular}", 1)[0]
+    latex_table = {}
+    for left, right in re.findall(r"\$\\\{([0-9,]+)\\\}\$\s*&\s*\$\\\{([0-9,]+)\\\}\$", table_block):
+        latex_table[frozenset(map(int, left.split(",")))] = frozenset(map(int, right.split(",")))
+    assert latex_table == published_table
     assert (0, 2) in edges
     core_edges = edges - {(0, 2)}
     graph = [set() for _ in range(18)]
@@ -84,7 +89,7 @@ def check():
     witness = {4, 5, 6, 7, 8, 10, 12, 13, 14, 15, 16}
     assert witness.isdisjoint({0, 2})
     assert all(len(graph[v] & witness) == 2 for v in witness)
-    print("LaTeX and note edges, graph6, Lean core, connectedness, maximum table and witness agree.")
+    print("LaTeX and note edges and tables, graph6, Lean core, connectedness and witness agree.")
 
 
 if __name__ == "__main__":

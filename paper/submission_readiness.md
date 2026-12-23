@@ -15,9 +15,10 @@ report.
 * On this review date `python paper/check_core.py` checked all 63,004 subsets
   of size at least 11 and found precisely the four listed maxima. The enhanced
   `python audit_research_note.py` checked the LaTeX edge list against the
-  separate note, graph6 encoding and Lean core, as well as the table in the
-  note and the core witness. It does not parse the table in the PDF or prove
-  an all-k equivalence of Python and Lean. The 23 project tests passed.
+  separate note, graph6 encoding and Lean core, and checked the LaTeX table
+  against the note and the enumerated core maxima. The rendered PDF still
+  needs visual inspection; no all-k equivalence of Python and Lean is proved.
+  The 23 project tests passed.
 * Lean 4.8.0 is present; the full `lean/check.py` run on the same date was
   recorded in `paper/README.md`. The present review checked its version but
   did not rerun the full Lean compilation. The finite core depends on
@@ -51,9 +52,10 @@ report.
    may be requested for editorial review; public availability is not assumed
    mandatory without checking the specific journal's policy.
 4. **Submission information and final files.** The author supplied the email
-   and University of Toronto affiliation now shown in the draft. The actual
-   publication/submission history and
-   any required declarations have not been established. Finalize the PDF, the
+   and University of Toronto affiliation now shown in the draft, and stated
+   that this work had not been submitted elsewhere or publicly published.
+   The author also reported no funding and no competing interests. Other
+   declarations remain subject to the journal's requirements. Finalize the PDF, the
    data/code availability statement and article type against the live author
    guide; remove working-draft instructions only after their issues are
    resolved. Do not submit elsewhere simultaneously unless venue rules allow it.

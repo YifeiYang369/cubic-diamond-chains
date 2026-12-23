@@ -10,8 +10,8 @@ python audit_research_note.py
 ```
 
 The second command also uses the Markdown research note, Lean core and graph6
-encoding to cross-check the LaTeX edge list and the note's table. These are
-finite transcription checks; inspect the PDF table independently.
+encoding to cross-check the LaTeX edge list and table against the note. These
+are finite transcription checks; inspect the compiled PDF independently.
 
 The Lean sources are pinned by `lean/lean-toolchain` to Lean 4.8.0. With this
 Lean version on PATH (or `LEAN_EXE` set to its path), run:
