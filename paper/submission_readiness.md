@@ -23,9 +23,9 @@ report.
   did not rerun the full Lean compilation. The finite core depends on
   `Lean.ofReduceBool` through `native_decide`; this is disclosed in the draft.
 * A private `referee_materials.zip` contains source, proof, data and code.
-  Its integrity was checked, and the standalone core check and manuscript
-  audit ran successfully from an extracted copy. The archive has not been
-  made accessible to the journal or its referees.
+  Its integrity was checked, and the standalone core check, manuscript audit,
+  and full Lean checker ran successfully from an extracted copy on 23 December
+  2026. The archive has not been made accessible to the journal or referees.
 * Focused prior-work comparison has not identified the complete statement in
   the sources reviewed. It does not establish originality or journal-level
   significance. See `docs/research_note_review.md`.
@@ -50,8 +50,9 @@ report.
    alone does not guarantee referee access. Publisher policy allows that data
    may be requested for editorial review; public availability is not assumed
    mandatory without checking the specific journal's policy.
-4. **Submission information and final files.** The author's email, affiliation
-   or independent-researcher status, actual publication/submission history, and
+4. **Submission information and final files.** The author supplied the email
+   and University of Toronto affiliation now shown in the draft. The actual
+   publication/submission history and
    any required declarations have not been established. Finalize the PDF, the
    data/code availability statement and article type against the live author
    guide; remove working-draft instructions only after their issues are

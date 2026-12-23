@@ -9,7 +9,9 @@
 \newtheorem{lemma}{Lemma}
 \newcommand{\cind}{c_{\mathrm{ind}}}
 \title{An exact induced-cycle number for a family of cubic diamond chains}
-\author{Yifei Yang}
+\author{Yifei Yang\\[2pt]
+\small University of Toronto\\
+\small \texttt{yif.yang@mail.utoronto.ca}}
 \date{Working draft, December 2026}
 \begin{document}
 \maketitle
@@ -95,7 +97,9 @@ reads this edge data from a separate project note and compares the resulting
 core adjacency with the literal Lean input and the graph6 encoding. These
 checks do not independently establish catalog provenance.
 OpenAI's Codex assistant helped develop, edit, and inspect the enumeration
-and audit programs; the author must review their logic and results.
+and audit programs. The recorded tool is Codex by OpenAI; an exact model and
+version history for all prior sessions has not been recovered. The checks
+reported here were run with Python 3.15.0 and Lean 4.8.0 on Windows.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}, assuming Lemma~\ref{lem:core}]
@@ -141,16 +145,18 @@ have been compared for $k=0,\ldots,5$; their equivalence for every $k$ has
 not been formally established. The manuscript, software, and graph model
 should be inspected together.
 
-\paragraph{Computational materials.} The working source contains the graph
-data, two core enumeration methods, a manuscript-data audit, Lean source,
-and saved outputs. These materials should be made available to referees in
-accordance with the chosen venue's policy before submission.
+\paragraph{Computational materials.} A supplementary archive has been
+prepared with graph data, core enumeration programs, Lean source and saved
+outputs. The code and materials will be provided to editors and referees
+through the submission system, subject to the venue's supported mechanism.
 
-\paragraph{Use of generative AI.} OpenAI's Codex assistant was used in
+\paragraph{Declaration of generative AI and AI-assisted technologies in
+manuscript preparation.} OpenAI's Codex assistant was used in
 developing and checking the code, exploring the proof and literature, and
 drafting this manuscript. The author is responsible for independently
-checking the mathematical content, references, and final version. This
-disclosure is to be adjusted to the chosen venue's requirements.
+checking the mathematical content, references, and final version. The
+author's review of this working draft remains to be completed before
+submission.
 
 \begin{thebibliography}{9}
 \bibitem{henning} M.~A. Henning, F.~Joos, C.~Löwenstein and T.~Sasse,

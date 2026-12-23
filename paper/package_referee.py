@@ -4,7 +4,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 root = Path(__file__).resolve().parents[1]
 fixed = ["paper/diamond_chain.tex", "paper/diamond_chain.pdf", "paper/check_core.py",
-         "paper/README.md", "paper/submission_readiness.md", "audit_research_note.py",
+         "paper/REFEREE_README.md", "audit_research_note.py",
          "verify_diamond_core.py", "diamond_chain_experiment.py", "lean/check.py",
          "lean/lean-toolchain", "docs/diamond_chain_research_note.md",
          "docs/diamond_chain_lean.md", "docs/diamond_chain_novelty_audit.md",
