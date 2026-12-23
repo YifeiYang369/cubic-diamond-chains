@@ -89,3 +89,7 @@ A max-plus frontier calculation yields a computer-assisted argument for all k â‰
 This is a candidate mathematical result, not yet independently reviewed or established as original. The graph family and its maximum size are known. The claim depends on the fidelity of the graph transcription and the finite-state implementation, which is tested but not formally verified. It does not prove the general conjecture.
 
 A separate blockwise verifier (`verify_h_independent.py`) independently enumerates the cap, each claw layer and the tail, and agrees with every normalized state and terminal check. It does not import the graph constructor or vertex-at-a-time dynamic program. Both transcribe the same published construction; independent human review and a full originality audit remain necessary.
+
+## Round six: a case-based proof draft
+
+[The case-based note](docs/h_family_hand_proof.md) derives the same family-specific bound from the original paper's P/Q/R lemmas. It reduces all possible bad vertices to three tail positions, establishes the bound in each case and gives an explicit attaining set for every k â‰¥ 1. This is a draft for independent mathematical review; it depends on the published lemmas, and its originality or value beyond that paper has not been established. The explicit construction is tested for k = 1 through 10, while the argument in the note is intended for all k.

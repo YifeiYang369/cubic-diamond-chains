@@ -111,6 +111,18 @@ class TestSolver(unittest.TestCase):
             _,snap=frontier_dp(graph,capture=(4+4*k,))
             self.assertEqual(table,snap[4+4*k][1])
             self.assertEqual(finish(table),{False:2*k+10,True:2*k+9})
+    def test_explicit_bad_vertex_construction(self):
+        for k in range(1,11):
+            graph=h_graph(k)
+            # a1, strand vertices u1 and u2 in layers 0..k, then p1,p2.
+            selected={0,2,3}
+            for i in range(1,k+1): selected.update((5+4*(i-1),6+4*(i-1)))
+            tail=5+4*k
+            selected.update((tail,tail+1,tail+6,tail+7,tail+9,tail+10))
+            self.assertEqual(len(selected),2*k+9)
+            self.assertTrue(valid(graph,list(selected)))
+            self.assertNotIn(tail+3,selected)
+            self.assertTrue(graph[tail+3]<=selected)
     def test_invalid(self):
         with self.assertRaises(ValueError): solve([{0}])
         self.assertFalse(valid([{1},{0}],[0,0]))
