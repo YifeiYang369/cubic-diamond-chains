@@ -139,3 +139,6 @@ outside every maximum set. The [Lean verification](docs/diamond_chain_lean.md)
 now checks the all-k theorem for an explicit graph adjacency model, with a
 native-computation trust boundary. [Prior-work audit](docs/diamond_chain_novelty_audit.md)
 explains known related results and why originality remains unverified.
+An English [working research note](docs/diamond_chain_research_note.md) gives
+the complete construction, computer-assisted proof and limitations; it is
+not a priority claim or a public release.
