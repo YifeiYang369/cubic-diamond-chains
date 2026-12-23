@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\usepackage{geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\cind}{c_{\mathrm{ind}}}
+\title{An exact induced-cycle number for a family of cubic diamond chains}
+\author{Yifei Yang}
+\date{Working draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We specify a family of connected simple cubic graphs with $18+4k$ vertices,
+where $k\geq0$, and prove that their maximum induced 2-regular vertex sets
+have size $11+3k$. Every maximum set has at least two outside vertices whose
+three neighbors belong to the set. The proof uses a finite exhaustive check
+on an explicit 18-vertex core. A separate Lean development checks the graph
+statement for an explicitly defined adjacency model, with a compiled-evaluation
+trust boundary. We discuss related diamond operations and a counting bound
+that implies part of the outside-neighbor assertion.
+\end{abstract}
+
+\section{Introduction and construction}
+All graphs in this note are finite and simple. Write $\cind(G)$ for the
+maximum size of a vertex set $S$ such that $G[S]$ is 2-regular. A vertex
+outside $S$ in a cubic graph is \emph{bad} for $S$ if all three of its
+neighbors belong to $S$. Induced cycles in cubic graphs have been studied,
+for example, in \cite{henning,erves,knor}. Diamond insertion and extending a
+selection by three vertices occur in \cite[Section~4.2, Claim~A]{henning}; we
+do not claim those ideas as new.
+
+Let $B$ have vertex set $\{0,\ldots,17\}$ and the following edges:
+\begin{align*}
+ &01,02,03,12,13,24,35,45,46,57,\ 6\!\!\mathord{-}\!8,
+ 6\!\!\mathord{-}\!9,7\!\!\mathord{-}\!10,7\!\!\mathord{-}\!11,\\
+ &8\!\!\mathord{-}\!9,8\!\!\mathord{-}\!10,9\!\!\mathord{-}\!12,
+ 10\!\!\mathord{-}\!11,11\!\!\mathord{-}\!13,12\!\!\mathord{-}\!13,
+ 12\!\!\mathord{-}\!14,\\
+ &13\!\!\mathord{-}\!15,14\!\!\mathord{-}\!16,14\!\!\mathord{-}\!17,
+ 15\!\!\mathord{-}\!16,15\!\!\mathord{-}\!17,16\!\!\mathord{-}\!17.
+\end{align*}
+Here $01$ denotes $\{0,1\}$, and $6\mathord{-}8$ denotes $\{6,8\}$.
+Equivalently, $B$ has the following graph6 encoding:
+\begin{center}\verb|Q}GWOGA?gB?H?C?@_?O?A??K??w|\end{center}
+Let $C=B-02$. For $k\geq1$, introduce
+vertices $a_i,b_i,c_i,d_i$ for $0\leq i<k$, and edges
+\[a_i b_i,\ a_i c_i,\ b_i c_i,\ b_i d_i,\ c_i d_i.\]
+Add $0a_0$, $d_i a_{i+1}$ for $0\leq i<k-1$, and $d_{k-1}2$.
+Call the result $F_k$; set $F_0=B$. The base graph is contained in the
+House of Graphs connected cubic graph catalog \cite{hog}; it is not claimed
+as a new graph.
+
+\begin{theorem}\label{thm:main}
+For each integer $k\geq0$, the graph $F_k$ is connected, simple and cubic,
+has $n=18+4k$ vertices, and
+\[\cind(F_k)=11+3k=\frac{3n-10}{4}.\]
+Every maximum induced 2-regular vertex set in $F_k$ has at least two
+distinct bad vertices.
+\end{theorem}
+
+\section{Proof and finite core check}
+Call $T\subseteq V(C)$ \emph{admissible} if each selected vertex outside
+$\{0,2\}$ has two neighbors in $T$, and each selected vertex in $\{0,2\}$
+has one or two neighbors in $T$. A bad \emph{core} vertex is an unselected
+vertex outside $\{0,2\}$ whose three core neighbors belong to $T$.
+
+\begin{lemma}\label{lem:core}
+Every admissible $T$ has $|T|\leq11$. Exactly four have size 11, and their
+bad core vertices are as follows:
+\begin{center}\small
+\begin{tabular}{l|l}
+$T$ & bad core vertices\\\hline
+$\{0,2,3,4,5,8,9,10,11,12,13\}$ & $\{1,6,7\}$\\
+$\{1,2,3,4,5,8,9,10,11,12,13\}$ & $\{6,7\}$\\
+$\{4,5,6,7,8,10,12,13,14,15,16\}$ & $\{9,11,17\}$\\
+$\{4,5,6,7,8,10,12,13,14,15,17\}$ & $\{9,11,16\}$
+\end{tabular}
+\end{center}
+The third set, $T_0$, omits both boundary vertices and induces a 2-regular
+subgraph of $C$.
+\end{lemma}
+
+\begin{proof}[Computer-assisted verification]
+Enumerate all $2^{18}$ subsets $T$ of the core. For each selected vertex,
+count its selected neighbors and retain $T$ exactly when it is admissible.
+The maximum and four rows follow; the stated witness is checked directly.
+The supplementary verification programs use both bit masks and combinations.
+The latter checks all 31,180 subsets of size at least 12 and all 31,824
+subsets of size 11. They share an edge transcription; an additional script
+reads this edge data from a separate project note and compares the resulting
+core adjacency with the literal Lean input and the graph6 encoding. These
+checks do not independently establish catalog provenance.
+OpenAI's Codex assistant helped develop, edit, and inspect the enumeration
+and audit programs; the author must review their logic and results.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, assuming Lemma~\ref{lem:core}]
+The connected core $C$ has degree two at 0 and 2 and degree three elsewhere.
+The added edges join the endpoints of the diamonds and the core, making
+$F_k$ connected, simple, and cubic with $18+4k$ vertices.
+
+Let $S$ induce a 2-regular subgraph and set $T=S\cap V(C)$. Each boundary
+vertex has at most one neighbor added to the core, including when $k=0$,
+and every other core neighborhood is unchanged. Thus $T$ is admissible and
+$|T|\leq11$. At most three vertices of each diamond lie in $S$: selecting
+all four gives an internal vertex three selected neighbors. Hence
+$|S|\leq11+3k$.
+
+Conversely, select $T_0$ and $a_i,b_i,c_i$ in every diamond. Both boundaries
+and all $d_i$ are unselected, so the selected core vertices and the selected
+diamond triangles all have degree two in the induced subgraph. This set has
+size $11+3k$. If $S$ is maximum then equality in the upper bound forces
+$|T|=11$. The lemma supplies two distinct bad core vertices, whose
+neighborhoods are unchanged in $F_k$. They are bad for $S$.
+\end{proof}
+
+\section{Context and verification boundaries}
+The general bound of \cite{erves} is $\cind(G)\leq3|V(G)|/4$. For $F_k$
+this gives the integer upper bound $13+3k$, two greater than our exact value.
+The graphs $H(j)$ of \cite{knor} have $16+4j$ vertices, so are not
+isomorphic to any $F_k$. This does not rule out equivalence to other known
+families or implication by a more general result. The family-specific
+statement's originality and significance remain to be assessed.
+
+For a cubic graph with an induced 2-regular set $S$ and $b$ bad vertices,
+counting edges from $S$ to its complement gives
+$|S|\leq2(|V(G)|-|S|)+b$, and thus $b\geq3|S|-2|V(G)|$. Applied to a
+maximum set in $F_k$, this gives $b\geq k-3$. Therefore the assertion that
+$b\geq2$ for $k\geq5$ also follows from the exact value and this elementary
+counting bound.
+
+A Lean 4 development states the all-$k$ theorem for an explicit adjacency
+function and checks the finite core with \verb|native_decide|. The latter
+uses compiled evaluation, so its trust boundary includes Lean's compiler in
+addition to the kernel and standard axioms. The Lean and Python descriptions
+have been compared for $k=0,\ldots,5$; their equivalence for every $k$ has
+not been formally established. The manuscript, software, and graph model
+should be inspected together.
+
+\paragraph{Computational materials.} The working source contains the graph
+data, two core enumeration methods, a manuscript-data audit, Lean source,
+and saved outputs. These materials should be made available to referees in
+accordance with the chosen venue's policy before submission.
+
+\paragraph{Use of generative AI.} OpenAI's Codex assistant was used in
+developing and checking the code, exploring the proof and literature, and
+drafting this manuscript. The author is responsible for independently
+checking the mathematical content, references, and final version. This
+disclosure is to be adjusted to the chosen venue's requirements.
+
+\begin{thebibliography}{9}
+\bibitem{henning} M.~A. Henning, F.~Joos, C.~Löwenstein and T.~Sasse,
+Induced cycles in graphs, \emph{Graphs Combin.} \textbf{32} (2016),
+2425--2441. \url{https://doi.org/10.1007/s00373-016-1713-z}.
+\bibitem{erves} R.~Erve\v{s} and A.~Tepeh, Induced cycles vertex number and
+(1,2)-domination in cubic graphs, \emph{Appl. Math. Comput.} \textbf{510}
+(2026), 129700. \url{https://doi.org/10.1016/j.amc.2025.129700}.
+\bibitem{knor} M.~Knor, J.~Sedlar and R.~\v{S}krekovski, Counterexamples to two
+conjectures on (1,2)-domination in cubic graphs, preprint (2026).
+\url{https://arxiv.org/abs/2608.17851}.
+\bibitem{hog} House of Graphs, connected cubic graph catalog,
+\url{https://houseofgraphs.org/Cubic}, accessed 23 December 2026.
+\end{thebibliography}
+\end{document}
