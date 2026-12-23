@@ -4,6 +4,7 @@ from exhaustive_small import cubic_graphs
 from explore_domination import analyze
 from axiom.target_search import find_target
 from axiom.frontier import frontier_dp
+from verify_h_independent import cap_a, layer, finish
 from axiom.families import diamond_necklace, h_graph
 from axiom.graphs import connected
 from axiom.graphs import from_edges, random_cubic
@@ -102,6 +103,14 @@ class TestSolver(unittest.TestCase):
             table,_=frontier_dp(h_graph(k))
             self.assertEqual(table[((),False)],2*k+10)
             self.assertEqual(table[((),True)],2*k+9)
+    def test_independent_block_verifier(self):
+        table=cap_a()
+        for k in range(1,5):
+            table=layer(table)
+            graph=h_graph(k+1)
+            _,snap=frontier_dp(graph,capture=(4+4*k,))
+            self.assertEqual(table,snap[4+4*k][1])
+            self.assertEqual(finish(table),{False:2*k+10,True:2*k+9})
     def test_invalid(self):
         with self.assertRaises(ValueError): solve([{0}])
         self.assertFalse(valid([{1},{0}],[0,0]))

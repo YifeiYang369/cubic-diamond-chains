@@ -20,3 +20,12 @@ After each complete claw layer the frontier consists exactly of the three strand
 ## How to audit
 
 Run `python verify_h_recurrence.py`. It constructs H(4), checks exact equality of the complete normalized 26-state tables after layers 2 and 3, and independently computes the two terminal entries for k = 1, 2, 3, 4. It writes all 26 normalized entries to `results/h_frontier_certificate.json`. The proof above explains why these finite checks cover every k, rather than extrapolating from a numerical pattern. The tests compare the frontier algorithm against direct enumeration on every simple graph of at most five vertices, including both flag values. Separate subset enumeration checks H(1)–H(3) maximum-set profiles. These checks reduce but do not eliminate transcription or implementation risk; a second independently implemented verifier or formalization is an appropriate next step.
+
+
+## Independent blockwise cross-check
+
+Run `python verify_h_independent.py`. This second verifier uses the published cap, four-vertex claw layer and eleven-vertex tail directly; it neither imports the graph constructor nor the vertex-at-a-time frontier implementation. It enumerates each entire block, derives its boundary transition, and checks equality with every entry of the original 26-state certificate as well as the k = 1, 2, 3, 4 terminal values. The automated test also compares the complete intermediate tables after layers 1–4. The checks are algorithmically distinct but both transcribe the same mathematical construction and both use Python; they are not an independent human or formal proof.
+
+## Relationship to prior work
+
+The published paper's Lemmas 12–15 and Theorem 16 give the P/Q/R transitions, tail bounds and c_ind(H(k)) = 2k + 10. A targeted review of that paper found no explicit statement of the bad-vertex optimum 2k + 9 or its corollary. This is not evidence of priority: its existing case analysis may imply the result, and this focused check is not a comprehensive literature search. The next step is a hand-checkable argument from its equality cases, followed by an independent mathematical and literature review.

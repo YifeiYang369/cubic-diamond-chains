@@ -26,6 +26,7 @@ python explore_domination.py
 python profile_h_family.py
 python search_h_profile.py
 python verify_h_recurrence.py
+python verify_h_independent.py
 ```
 
 The random experiment writes `results/random_cubic.csv` and `results/environment.json`. Each CSV row includes the complete edge set, seed, connectivity, exact optimum, and a vertex-set witness. A Boolean field records whether the result was independently checked by brute force.
@@ -86,3 +87,5 @@ A useful next step is a rigorous proof or disproof for arbitrary k, starting fro
 A max-plus frontier calculation yields a computer-assisted argument for all k ≥ 1: in H(k), the largest induced 2-regular set containing a bad outside vertex has size 2k + 9, one less than the published maximum 2k + 10. Thus no maximum set has a bad outside vertex. The finite transition certificate, induction, assumptions, and limitations are described in [the proof note](docs/h_family_certificate.md); `verify_h_recurrence.py` produces the 26-state table in `results/h_frontier_certificate.json`.
 
 This is a candidate mathematical result, not yet independently reviewed or established as original. The graph family and its maximum size are known. The claim depends on the fidelity of the graph transcription and the finite-state implementation, which is tested but not formally verified. It does not prove the general conjecture.
+
+A separate blockwise verifier (`verify_h_independent.py`) independently enumerates the cap, each claw layer and the tail, and agrees with every normalized state and terminal check. It does not import the graph constructor or vertex-at-a-time dynamic program. Both transcribe the same published construction; independent human review and a full originality audit remain necessary.
