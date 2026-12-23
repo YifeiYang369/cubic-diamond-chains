@@ -1,6 +1,7 @@
 import unittest
 
 from axiom.bruteforce import brute
+from audit_diamond_encoding import audit
 from axiom.diamond_chain import BASE_EDGES, chain_graph, core, witness
 from axiom.graphs import connected
 from axiom.solver import solve, valid
@@ -37,3 +38,7 @@ class TestDiamondChain(unittest.TestCase):
         dominating = dominating_at_size(chain_graph(2), 17)
         self.assertIsNotNone(dominating)
         self.assertTrue(is_dominating(chain_graph(2), dominating))
+
+    def test_graph_encoding_small_selections(self):
+        for k in range(4):
+            self.assertEqual(audit(k, range(128)), 128)

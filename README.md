@@ -135,6 +135,6 @@ with `python verify_connected_counterexample.py`.
 
 An [infinite connected diamond-chain family](docs/diamond_chain_theorem.md)
 has a computer-assisted proof of c_ind=11+3k and at least two bad vertices
-outside every maximum set. Its finite 18-vertex core lemma is independently
-enumerated by two implementations, but has not been formalized in Lean;
-novelty remains unverified.
+outside every maximum set. The [Lean verification](docs/diamond_chain_lean.md)
+checks the finite core and all-k local-equation encoding; an all-k equivalence
+to the graph definition remains to be formalized. Novelty remains unverified.

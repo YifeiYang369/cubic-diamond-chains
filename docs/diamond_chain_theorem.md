@@ -4,8 +4,10 @@
 
 The following is a proof for a concrete infinite family, with one finite
 18-vertex lemma checked by two independently structured Python enumerations.
-It has not been formalized in Lean, and the two checks share the same core
-edge transcription. Its novelty is not established: diamonds and induced
+Lean also verifies the core and an all-k local-equation encoding; see
+`diamond_chain_lean.md` for the remaining graph-level connection and the
+compiler trust boundary. The checks share the same core edge transcription.
+Novelty is not established: diamonds and induced
 cycle parameters already appear in the literature. In particular this is not
 a solution of the general cubic-graph lower-bound conjecture.
 
@@ -88,6 +90,6 @@ conditional on the verified finite core lemma.
 
 The 18-vertex base graph satisfies gamma_1,2 > c_ind, but this inequality does
 not persist through this family: a size-c_ind dominating set exists already
-at k=2. The theorem does not claim otherwise. Independent formalization,
-transcription review, and a deeper search for equivalent prior results remain
+at k=2. The theorem does not claim otherwise. An all-k graph-level equivalence
+proof, transcription review, and a deeper search for equivalent results remain
 appropriate before claiming originality or publication readiness.
