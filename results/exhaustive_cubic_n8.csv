@@ -1,0 +1,6 @@
+n,connected,optimum,count,meets_half
+4,True,3,1,True
+6,True,4,70,True
+8,False,6,35,True
+8,True,5,5880,True
+8,True,6,13440,True
