@@ -25,6 +25,7 @@ python structured_experiment.py
 python explore_domination.py
 python profile_h_family.py
 python search_h_profile.py
+python verify_h_recurrence.py
 ```
 
 The random experiment writes `results/random_cubic.csv` and `results/environment.json`. Each CSV row includes the complete edge set, seed, connectivity, exact optimum, and a vertex-set witness. A Boolean field records whether the result was independently checked by brute force.
@@ -74,8 +75,14 @@ For any induced 2-regular set S in a cubic graph, let x_j count vertices outside
 
 ### A candidate structural question
 
-For H(k), the published theorem gives c_ind = n/2 + 2. Our computations suggest the following **unproved candidate property**: every maximum induced 2-regular set S in H(k) has x_3 = 0 (no outside vertex has all three neighbours in S). Its originality is unknown; the existing paper's state-based proof may already imply it. It concerns a special known family, not all cubic graphs, and would not by itself establish the general n/2 conjecture.
+For H(k), the published theorem gives c_ind = n/2 + 2. Our computations suggest the following **candidate property**: every maximum induced 2-regular set S in H(k) has x_3 = 0 (no outside vertex has all three neighbours in S). Its originality is unknown; the existing paper's state-based proof may already imply it. It concerns a special known family, not all cubic graphs, and would not by itself establish the general n/2 conjecture.
 
 `profile_h_family.py` enumerates all subsets of the published optimal size for k = 1, 2, 3; it finds respectively 26, 62, and 122 maximum sets, all with x_3 = 0. Detailed profiles are in `results/h_family_profiles.csv`. `search_h_profile.py` uses a separate constrained feasibility search for k = 1 through 10: for each outside vertex it forces all three neighbours into a set of the published optimum size, and searches exhaustively for a feasible set. No such set was found in these instances; results are in `results/h_profile_search.csv`. The constrained search has been checked against exhaustive enumeration on all simple graphs of order four and against H(1). Its negative results are implementation-dependent and have no independently checkable formal certificates. The optimum size is taken from the published theorem, not proved by this search.
 
-A useful next step is a rigorous proof or disproof for arbitrary k, starting from the published P/Q/R interface states and checking every possible tail configuration. Until then this is an experimental research question, not a new theorem or a verified originality claim.
+A useful next step is a rigorous proof or disproof for arbitrary k, starting from the published P/Q/R interface states and checking every possible tail configuration. A subsequent finite-state certificate is presented below; independent verification and originality review remain open.
+
+## Round five: a finite-state certificate
+
+A max-plus frontier calculation yields a computer-assisted argument for all k ≥ 1: in H(k), the largest induced 2-regular set containing a bad outside vertex has size 2k + 9, one less than the published maximum 2k + 10. Thus no maximum set has a bad outside vertex. The finite transition certificate, induction, assumptions, and limitations are described in [the proof note](docs/h_family_certificate.md); `verify_h_recurrence.py` produces the 26-state table in `results/h_frontier_certificate.json`.
+
+This is a candidate mathematical result, not yet independently reviewed or established as original. The graph family and its maximum size are known. The claim depends on the fidelity of the graph transcription and the finite-state implementation, which is tested but not formally verified. It does not prove the general conjecture.

@@ -3,6 +3,7 @@ from itertools import combinations
 from exhaustive_small import cubic_graphs
 from explore_domination import analyze
 from axiom.target_search import find_target
+from axiom.frontier import frontier_dp
 from axiom.families import diamond_necklace, h_graph
 from axiom.graphs import connected
 from axiom.graphs import from_edges, random_cubic
@@ -75,6 +76,32 @@ class TestSolver(unittest.TestCase):
                     if actual is not None: self.assertTrue(valid(graph,actual))
         for vertex in range(20):
             self.assertIsNone(find_target(h_graph(1),12,forced_in=h_graph(1)[vertex],forced_out=[vertex]))
+    def test_frontier_against_all_small_graphs(self):
+        for n in range(1,6):
+            edges=list(combinations(range(n),2))
+            for mask in range(1<<len(edges)):
+                graph=from_edges(n,[e for i,e in enumerate(edges) if mask>>i&1])
+                expected={False:None, True:None}
+                for size in range(n+1):
+                    for subset in combinations(range(n),size):
+                        chosen=set(subset)
+                        if not valid(graph,list(subset)): continue
+                        bad=any(len(graph[v]&chosen)==3 for v in range(n) if v not in chosen)
+                        expected[bad]=size
+                table,_=frontier_dp(graph)
+                for bad in (False,True):
+                    self.assertEqual(table.get(((),bad)),expected[bad])
+    def test_frontier_family_values(self):
+        graph=h_graph(1)
+        witness=next((subset for subset in combinations(range(20),11)
+                      if valid(graph,list(subset)) and any(graph[v]<=set(subset) for v in range(20) if v not in subset)),None)
+        self.assertIsNotNone(witness)
+        for v in range(20):
+            self.assertIsNone(find_target(graph,12,forced_in=graph[v],forced_out=[v]))
+        for k in (1,2,3,4):
+            table,_=frontier_dp(h_graph(k))
+            self.assertEqual(table[((),False)],2*k+10)
+            self.assertEqual(table[((),True)],2*k+9)
     def test_invalid(self):
         with self.assertRaises(ValueError): solve([{0}])
         self.assertFalse(valid([{1},{0}],[0,0]))

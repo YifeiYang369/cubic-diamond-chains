@@ -1,0 +1,492 @@
+{
+  "normalised_layer_2_equals_layer_3": true,
+  "state_count": 26,
+  "states": [
+    {
+      "frontier": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 0
+    },
+    {
+      "frontier": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 1
+    },
+    {
+      "frontier": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 2
+    },
+    {
+      "frontier": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 1
+    },
+    {
+      "frontier": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 2
+    },
+    {
+      "frontier": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 3
+    },
+    {
+      "frontier": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 2
+    },
+    {
+      "frontier": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 2
+    },
+    {
+      "frontier": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 3
+    },
+    {
+      "frontier": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 3
+    },
+    {
+      "frontier": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 3
+    },
+    {
+      "frontier": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 4
+    },
+    {
+      "frontier": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 1
+    },
+    {
+      "frontier": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 2
+    },
+    {
+      "frontier": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 3
+    },
+    {
+      "frontier": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 2
+    },
+    {
+      "frontier": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "bad": true,
+      "score_minus_2k": 3
+    },
+    {
+      "frontier": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "bad": true,
+      "score_minus_2k": 4
+    },
+    {
+      "frontier": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 3
+    },
+    {
+      "frontier": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 3
+    },
+    {
+      "frontier": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "bad": true,
+      "score_minus_2k": 4
+    },
+    {
+      "frontier": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 3
+    },
+    {
+      "frontier": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 3
+    },
+    {
+      "frontier": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "bad": true,
+      "score_minus_2k": 4
+    },
+    {
+      "frontier": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 4
+    },
+    {
+      "frontier": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "bad": false,
+      "score_minus_2k": 4
+    }
+  ],
+  "final_checks": {
+    "1": {
+      "no_bad": 12,
+      "bad": 11
+    },
+    "2": {
+      "no_bad": 14,
+      "bad": 13
+    },
+    "3": {
+      "no_bad": 16,
+      "bad": 15
+    },
+    "4": {
+      "no_bad": 18,
+      "bad": 17
+    }
+  }
+}
