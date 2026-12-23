@@ -26,10 +26,23 @@ phrased work. It cannot certify priority or originality.
   construct H(k) and discuss a census of domination-gap graphs. The base
   graph used here is selected from an independent cubic-graph catalog; no
   attribution of its exact labeling to a particular paper figure is claimed.
+  Their H(j) has 16+4j vertices, whereas F_k has 18+4k vertices, so no H(j)
+  is isomorphic to any F_k. This comparison does not exclude equivalence to
+  other families or a consequence of a more general result.
 * Radić, Radić and Tepeh, [Structural aspects of 1-limited domination in
   cubic graphs](https://arxiv.org/html/2610.26259), study related parameters
   and graph families. No equivalence to the specific F_k statement was
   established in this targeted check.
+* Henning, Joos, Löwenstein and Rautenbach, [Induced 2-Regular Subgraphs in
+  k-Chordal Cubic Graphs](https://arxiv.org/abs/1406.2438), give bounds for
+  cubic graphs subject to chordality and independence assumptions. The
+  abstract's general lower bounds do not by themselves establish this exact
+  family-specific optimum or its universal bad-vertex property. The present
+  check has not ruled out an implication of other results in that paper.
+* Radić and Tepeh, [On 1-limited and (1,2)-domination in cubic
+  graphs](https://arxiv.org/html/2610.01796), study domination and Goldberg
+  snarks. Their abstract does not state the F_k result; no complete comparison
+  of all implications is claimed.
 
 ## A general implication that limits the contribution
 
@@ -57,3 +70,16 @@ not sufficient to assert that the statement or its proof is original. A
 broader specialist literature review, checking equivalent graph families and
 possible implications of existing results, is needed before making a
 publication or priority claim.
+
+## Publication readiness
+
+The explicit graph theorem and its computer-assisted proof are a basis for a
+research note, not evidence on their own of novelty, significance, or journal
+acceptance. Before public release, prepare a self-contained manuscript with
+the graph construction, proof, finite certificate, software and compiler trust
+boundary, and a precise comparison with prior work. Check whether the result is
+already implicit in stronger results and obtain an independent mathematical
+review. The two-bad-vertices claim is partly explained by the elementary bound
+above. A paper's author can describe a result under a chosen descriptive name;
+an eponym becomes established through usage and does not itself establish
+priority or originality. No author name is asserted here without confirmation.
