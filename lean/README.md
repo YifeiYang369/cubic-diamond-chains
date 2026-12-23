@@ -1,23 +1,39 @@
-# Lean verification: current scope
+# Lean verification
 
-The project pins Lean 4.8.0 in `lean-toolchain`. After installing the [official Lean toolchain manager](https://lean-lang.org/install/manual/), run from this directory:
+## Reproduce
+
+The project pins Lean 4.8.0 in `lean-toolchain`. Install the [official Lean toolchain manager](https://lean-lang.org/install/manual/) and Python 3.10 or later. From this directory run:
 
 ```text
 python check.py
 ```
 
-No mathlib or other project dependency is needed. The file contains no `sorry` or custom axioms. `#print axioms` reports Lean's standard `propext`, `Classical.choice`, and `Quot.sound` dependencies, including those used by `omega`.
+No mathlib or other Lean project dependency is required. If the Lean executable is not on PATH, set `LEAN_EXE` to its absolute path. The checker compiles each module into a temporary directory, checks the proofs, and compares Lean's directed edge lists with the independent Python graph constructor for k = 1,...,5. The latter is a finite transcription check, not an all-k proof of correspondence to a paper.
 
-The checked theorems encode the 14 Boolean membership variables for the last three strand vertices and the 11 tail vertices as natural numbers constrained to 0 or 1. Given the explicit local degree constraints and the P/Q/R interface assumptions from the cited paper, Lean checks that eight tail positions cannot be bad and that the other three imply ψ + τ ≤ 9. It combines the 11 cases into `bad_tail_bound`, and proves a conditional global arithmetic implication `conditional_family_bound` assuming the prefix inequality and that the bad vertex is in the tail. It also proves the general telescoping lemma from the local inequalities by induction on n.
+## Theorem checked
 
-**Not yet formalized:** a proof that the concrete adjacency representation is a finite simple undirected graph identical to the published H(k), the identification of the sum of arbitrary selection bits with set cardinality, and the conversion of a general bad-vertex statement into the local bad-cap/layer/tail predicates. The full all-k graph theorem is not yet a Lean theorem. See `../docs/self_audit.md` and `../docs/h_family_hand_proof.md`.
+In `General.lean`, `AxiomGeneral.exact_maximum_and_bad_gap` proves, for every natural k ≥ 1, all four statements for the graph defined in `Graph.lean`:
 
+1. Every induced 2-regular selection has at most 2k+10 vertices.
+2. A selection with 2k+10 vertices exists.
+3. Every induced 2-regular selection with a bad vertex has at most 2k+9 vertices.
+4. A selection with a bad vertex and 2k+9 vertices exists.
 
-`Layer.lean` now proves the initial cap state, each local P/Q/R transition and potential inequality directly from 0/1 and local degree constraints, excludes bad vertices in an abstract cap and in each abstract layer, and propagates state and no-bad facts through arbitrary finite or infinite linked chains by induction. The finite-chain theorem only assumes conditions through the relevant layer; it has not yet been connected in Lean to a finite H(k) graph or its endpoints. These results reuse Lean standard axioms but no custom axioms or `sorry`.
+`AxiomGeneral.maximum_has_no_bad` gives the stated corollary. A bad vertex is a valid unselected vertex all three of whose neighbours are selected. The quantification is over Boolean selections; `Completion.lean` proves the vertex enumeration is complete and duplicate-free and that its filtered length equals the sum used in the proof. `Properties.lean` proves neighbour closure, symmetry, absence of loops and repeated neighbours, and degree three, for valid vertices and k ≥ 1. Thus the result is a graph theorem for this explicit Lean model.
 
+## Model and trust boundary
 
-`Graph.lean` defines a concrete finite-validity predicate, vertex types, an adjacency list, the selected-set predicate and an explicit witness list. Lean proves the witness list has no repeated vertices, has length 2k+9, is exactly the valid vertices satisfying the selection predicate, has induced selected degree 2 at each of its vertices, and has the designated bad vertex. These properties are relative to the adjacency-list definition; symmetry, absence of duplicate neighbours, exact equivalence to the paper's H(k), and abstract graph-library integration have not been proved.
+The model directly transcribes Definition 5 of [Knor, Sedlar and Škrekovski](https://arxiv.org/html/2608.17851). Lean uses zero-based indices: `a 0, a 1` correspond to a₁,a₂; `u j i` to u⁽ʲ⁺¹⁾ᵢ; `m i` to mᵢ; `p j` to u⁽ʲ⁺¹⁾ₖ₊₁; and `v j`, `z j`, `b j` to their one-based names in the paper. Inspect `Graph.lean` for the complete adjacency specification. Lean proves the theorem for that definition; identifying this definition with the natural-language published graph requires external review. Agreement with the Python graph at five sizes gives additional evidence only.
 
-`Bridge.lean` derives the cap, internal-layer and tail constraints directly from the concrete adjacency list and the hypothesis that selected vertices have degree 2. It proves the cap and internal layers cannot contain a bad vertex in their explicit Boolean encodings, constructs the tail interface and prefix-potential bound by induction, and derives the numerical upper bound when `BadTail` holds. The objective is an explicit sum of membership bits; equivalence to the size of an arbitrary vertex subset and exhaustive classification of a generic bad vertex are still to be formalized. No theorem should yet be described as a complete proof for the published graph family.
+There is no `sorry`, `admit`, custom axiom, mathlib dependency, or `native_decide` in these modules. `#print axioms` reports Lean's standard `propext`, `Classical.choice`, and `Quot.sound`. The proof does not import the paper's P/Q/R lemmas as axioms: the local state transition, induction, upper bounds, and attaining constructions are proved in Lean. The programming-language compiler, Lean kernel, standard axioms, code transcription and theorem statement remain part of the trust boundary. The exact bad-vertex result is a candidate contribution; its novelty and mathematical significance remain unverified, and independent human review is required.
 
-If Lean is installed outside PATH, set `LEAN_EXE` to its absolute executable path before running `python check.py`. The checker builds temporary `.olean` files outside the repository and deletes them on exit.
+## Modules
+
+- `Axiom.lean`: local tail constraints and bounds.
+- `Layer.lean`: initial cap, transitions, potential inequality and no-bad induction.
+- `Graph.lean`: explicit graph and 2k+9 construction.
+- `Bridge.lean`: local facts derived from concrete adjacency and prefix bound.
+- `Completion.lean`: complete vertex list, counting, arbitrary-bad classification and exact bad-constrained optimum.
+- `Properties.lean`: graph structural properties.
+- `General.lean`: unrestricted optimum and final corollary.
+- `GraphAudit.lean`: finite edge export for cross-checking.
