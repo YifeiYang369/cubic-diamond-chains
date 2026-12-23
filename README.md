@@ -1,37 +1,52 @@
 # Project Axiom 001
 
-研究有限简单无向三正则图的最大诱导二正则子图。对顶点集 S，要求 G[S] 每个顶点的度恰为 2；它可以是不相连的多个诱导环之并，空集按通常约定允许。c_ind(G) 是 |S| 的最大值。Henning 等人的猜想为 c_ind(G) ≥ n/2，对所有简单三正则图，不要求连通、无桥或平面；若连通情形成立则不连通情形由各连通分量相加成立。本项目没有证明该猜想。
+This project studies maximum induced 2-regular subgraphs of finite, simple, undirected cubic graphs. A vertex set S is feasible when every vertex has degree exactly 2 in G[S]. Thus G[S] may be a disjoint union of induced cycles; the empty set is also allowed. The maximum size of such a set is denoted by c_ind(G).
 
-## 文献核查（2026-12-23）
+Henning et al. conjectured that **c_ind(G) ≥ n/2** for every simple cubic graph of order n. The conjecture does not require connectedness, bridgelessness, or planarity. A proof for connected graphs would extend to disconnected graphs by applying it to each component. This project does not prove the conjecture.
 
-- [Henning et al., Induced Cycles in Graphs](https://arxiv.org/abs/1406.0606)：一般 r 正则下界在 r=3 时为 n/4+1/2；无爪三正则图有更强结果。
-- [Erveš and Tepeh, Induced cycles vertex number and (1,2)-domination in cubic graphs](https://www.sciencedirect.com/science/article/pii/S0096300325004266)：明确叙述 n/2 猜想，研究支配数关系。
-- [Knor, Sedlar and Škrekovski (2026)](https://arxiv.org/html/2608.17851)：推翻两个有关 (1,2)-支配数的猜想，明确指出原下界猜想未被这些反例推翻；报告连通三正则图 n≤22 的穷举。不要把两类猜想混淆。
-- [Radić, Radić and Tepeh (2026)](https://arxiv.org/html/2610.26259)：研究相关支配参数，并指出三正则图上相应判定问题的 NP 完全性已由更早结果蕴含。
+## Literature review (2026-12-23)
 
-以上是检索到的相关文献，不保证覆盖所有最新预印本；本仓库不宣称优先权或新定理。原始聊天的关键回答只保存为不可展开的引用，因此以文献可核实的猜想为研究目标。
+- [Henning et al., Induced Cycles in Graphs](https://arxiv.org/abs/1406.0606): their general lower bound for r-regular graphs gives n/4 + 1/2 when r = 3; a stronger bound holds for claw-free cubic graphs.
+- [Erveš and Tepeh, Induced cycles vertex number and (1,2)-domination in cubic graphs](https://www.sciencedirect.com/science/article/pii/S0096300325004266): states the n/2 conjecture and studies its relationship with domination.
+- [Knor, Sedlar and Škrekovski (2026)](https://arxiv.org/html/2608.17851): disproves two distinct conjectures involving (1,2)-domination, and explicitly notes that these counterexamples do not refute the original lower-bound conjecture. The paper reports an exhaustive search of connected cubic graphs through n = 22.
+- [Radić, Radić and Tepeh (2026)](https://arxiv.org/html/2610.26259): studies a related domination parameter and notes that NP-completeness of the corresponding decision problem on cubic graphs follows from an earlier result.
 
-## 运行
+This is a focused literature review, not a guarantee that every recent preprint has been found. The repository claims neither priority nor a new theorem. The key answer in the original conversation was preserved only as an inaccessible reference, so the project uses the conjecture as stated in the literature.
 
-需要 Python 3.10 或更新版本，无第三方依赖。在仓库根目录：
+## Running the project
+
+Python 3.10 or later is required; there are no third-party dependencies. From the repository root:
 
 ```text
 python -m unittest discover -s tests -v
 python run_experiment.py
+python exhaustive_small.py
 ```
 
-结果写入 `results/random_cubic.csv` 和 `results/environment.json`。每行保存完整边集、种子、连通性、精确最优值和可检查的顶点见证；布尔列标明是否独立暴力核验。实验配置为 n=8,10,12,14,16,18，各 10 个种子 0–9。随机生成器将每个顶点的三个半边均匀打乱配对，拒绝自环和重边；不筛选连通性、不去除同构或重复。条件于接受的标号简单图分布均匀，但同构类别不均匀；不同 n 使用相同种子并不表示样本独立。已记录完整边集以避免依赖随机生成器跨 Python 版本保持不变。
+The random experiment writes `results/random_cubic.csv` and `results/environment.json`. Each CSV row includes the complete edge set, seed, connectivity, exact optimum, and a vertex-set witness. A Boolean field records whether the result was independently checked by brute force.
 
-精确求解器对顶点选择作分支，利用已选邻居数超过 2 或剩余未知邻居不足以达到 2 剪枝，并以剩余顶点数作目标上界。穷尽未剪枝分支后返回最优解；最优性依赖实现正确，并非外部形式化证书。独立验证器按顶点子集大小降序枚举，不使用该剪枝。测试包含 K4、K3,3、五边形、空图以及 n≤12 的随机图对照；实验中 n≤12 的所有 30 个样本再次对照。两个实现共享输入图，独立性仅限求解逻辑。
+For each n = 8, 10, 12, 14, 16, and 18, the experiment uses seeds 0–9. It shuffles three stubs per vertex, pairs them, and rejects loops and parallel edges. It does not filter for connectivity or remove duplicate or isomorphic graphs. Conditional on acceptance, labelled simple graphs are sampled uniformly, but isomorphism classes are not. Reusing seeds across different orders does not imply independent samples. Complete edge sets are recorded so the instances remain available even if random generation changes across Python versions.
 
-## 第一轮结果与局限
+The exact solver branches on vertex selection. It prunes when a selected vertex already has more than two selected neighbours or cannot reach two with its remaining unknown neighbours, and uses the number of remaining vertices as an objective bound. After all unpruned branches are explored, it returns an optimum. Optimality depends on the implementation; no external formal proof certificate is produced. The independent checker enumerates vertex subsets in descending order of size without using these pruning rules. Both methods share the graph representation and runtime environment.
 
-60 个随机样本中，最低 c_ind/n 为 0.6，0 个违反 n/2。每个样本的最优值是精确搜索结果；这 60 个图的选择是随机抽样，并非穷举所有三正则图或所有同构类，也不能对大规模或未知图类推断。独立暴力法只验证到 n=12；运行时间随规模指数增长，没有求解超时或外部证明证书。已有文献的 n≤22 连通图穷举比本轮覆盖更广，不应将本结果作为原创突破。
+## Round one: random samples
 
-下一步：复核并复现已有连通图数据和生成器的覆盖证明；加入已知极值族、桥、短环和高围长等结构样本；引入可独立验证的整数规划或 SAT 证明证书，扩大规模并对潜在异常保存完整实例与交叉验证记录。实际发表前重新开展系统文献检索和独立审查。
+All 60 sampled graphs satisfied the conjectured bound. The smallest observed c_ind(G)/n was 0.6. These are exact optima for randomly selected instances, not an exhaustive search over cubic graphs or isomorphism classes, and they do not establish the bound for larger or other graphs. All 30 experimental instances with n ≤ 12 were also checked by independent subset enumeration. Running time grows exponentially; no solver timeout or external proof certificate is provided. Existing published work covers connected graphs through n = 22 and is substantially broader than this sample.
 
-## 第二轮：小规模带标号图穷举
+## Round two: exhaustive small labelled graphs
 
-运行 `python exhaustive_small.py` 可生成 `results/exhaustive_cubic_n8.csv`。生成器依次补全编号最小的未完成顶点，枚举所有可能的后继邻居；对每个生成图使用独立的子集枚举核对精确最优值及见证。顶点数 4、6、8 分别得到 1、70、19,355 个带标号简单三正则图，共 19,426 个；计数包括同构图的不同标号，因此不是同构类计数。8 顶点中 35 个不连通图均为两个 K4；连通图中 5,880 个最优值为 5，13,440 个最优值为 6。所有图均满足下界。该有限穷举不能推广为一般证明，也没有超越已有文献对连通图的覆盖。
+`exhaustive_small.py` produces `results/exhaustive_cubic_n8.csv`. It completes the lowest-numbered unfinished vertex by enumerating its possible higher-numbered neighbours. Every generated graph is checked against the independent subset enumerator, and every returned witness is validated.
 
-测试还对最多 5 个顶点的全部简单图比较两个求解器，并检查立方体图、Petersen 图与小规模生成器。枚举计数和结构测试是交叉检查，不是对程序的形式化证明；两个算法仍共享图表示和运行环境。
+| Vertices | Labelled cubic graphs | Result |
+| --- | ---: | --- |
+| 4 | 1 | All satisfy the bound |
+| 6 | 70 | All satisfy the bound |
+| 8 | 19,355 | All satisfy the bound |
+
+The total is 19,426 labelled graphs; different labellings of isomorphic graphs are counted separately. Among the 8-vertex graphs, 35 are disconnected and consist of two copies of K4; of the connected graphs, 5,880 have optimum 5 and 13,440 have optimum 6. This finite enumeration is not a general proof and does not extend the published coverage of connected graphs.
+
+The tests also compare the two solvers on every simple graph with at most five vertices and check the cube, Petersen graph, and small generator counts. Counts and structural tests are cross-checks, not a formal proof of program correctness.
+
+## Next steps
+
+Reproduce published connected-graph datasets and verify their generation coverage; add known extremal families and examples with bridges, short cycles, and high girth; explore independently verifiable integer-programming or SAT certificates; and preserve complete instances and cross-checks for any anomalies. Conduct a fresh systematic literature review and independent assessment before considering publication.
