@@ -27,6 +27,17 @@ def manuscript_data():
 
 def check():
     edges, published_table = manuscript_data()
+    # Independently audit the edge list in the submitted LaTeX draft as well.
+    latex = (ROOT / "paper/diamond_chain.tex").read_text(encoding="utf-8")
+    block = latex.split("\\begin{align*}", 1)[1].split("\\end{align*}", 1)[0]
+    normalized = block.replace(r"\!\!\mathord{-}\!", "-")
+    tokens = re.findall(r"(?<![\d-])\d+-\d+(?!\d)|(?<![\d-])\d{2}(?![\d-])", normalized)
+    latex_edges = set()
+    for token in tokens:
+        ends = tuple(map(int, token.split("-"))) if "-" in token else tuple(map(int, token))
+        assert ends not in latex_edges
+        latex_edges.add(ends)
+    assert len(tokens) == 27 and latex_edges == edges
     assert (0, 2) in edges
     core_edges = edges - {(0, 2)}
     graph = [set() for _ in range(18)]
@@ -73,7 +84,7 @@ def check():
     witness = {4, 5, 6, 7, 8, 10, 12, 13, 14, 15, 16}
     assert witness.isdisjoint({0, 2})
     assert all(len(graph[v] & witness) == 2 for v in witness)
-    print("Manuscript edges, graph6, Lean core, connectedness, maximum table and witness agree.")
+    print("LaTeX and note edges, graph6, Lean core, connectedness, maximum table and witness agree.")
 
 
 if __name__ == "__main__":
