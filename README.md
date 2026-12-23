@@ -123,3 +123,8 @@ examples and independent small-instance verification with
 `results/generalization_counterexamples.csv`. These are examples from fixed
 seeds, not an exhaustive census. The literature search does not establish
 novelty of the H(k) refinement.
+
+The [domination-gap exploration](docs/domination_condition.md) records a
+candidate condition for connected graphs, a counterexample without
+connectivity, and independently checked fixed-seed samples. This is not a
+proof of the candidate.
