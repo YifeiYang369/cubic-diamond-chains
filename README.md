@@ -22,6 +22,9 @@ python -m unittest discover -s tests -v
 python run_experiment.py
 python exhaustive_small.py
 python structured_experiment.py
+python explore_domination.py
+python profile_h_family.py
+python search_h_profile.py
 ```
 
 The random experiment writes `results/random_cubic.csv` and `results/environment.json`. Each CSV row includes the complete edge set, seed, connectivity, exact optimum, and a vertex-set witness. A Boolean field records whether the result was independently checked by brute force.
@@ -60,3 +63,19 @@ Reproduce published connected-graph datasets and verify their generation coverag
 - H(k) for k = 1, 2, from [Knor, Sedlar and Škrekovski, Definition 5](https://arxiv.org/html/2608.17851). Their theorem gives c_ind(H(k)) = n/2 + 2; the computations return 12 and 14 respectively. These graphs are known counterexamples to two different domination conjectures, not to the n/2 conjecture. This experiment does not compute domination numbers.
 
 All seven instances have validated witnesses, and those of order at most 20 were also checked by the independent subset enumerator. The 24-vertex instances were checked against the published exact formula, not independently brute-forced. These are benchmark reproductions, not new results. The implementation of each family is a transcription of its published definition and remains subject to transcription error; explicit edge lists are stored for inspection.
+
+## Round four: maximum sets and domination
+
+`explore_domination.py` exhaustively enumerates vertex subsets on H(1), N_3, and ten fixed-seed random 12-vertex cubic graphs. It records the number of maximum induced 2-regular sets, how many dominate the graph, the (1,2)-domination number, an attaining witness, complete edge lists, and profiles of maximum sets in `results/domination_exploration.csv`. The c_ind optimum used to select maximum sets comes from the branch solver; independently enumerating all subsets confirms the number of sets of that size, but the enumeration does not separately test larger sizes. H(1)'s optimum is also independently checked in the test suite. The domination number is obtained by exhaustive subset enumeration, not by the branch solver.
+
+For H(1), the computation finds c_ind = 12, gamma_1,2 = 13, and 26 maximum induced 2-regular sets, none of which dominates. This parameter inequality is already proved in [Knor et al.](https://arxiv.org/html/2608.17851); the count and profiles are computational observations here, not a claim of novelty. In the ten sampled random graphs and N_3, every maximum set is dominating. This small sample cannot justify a general conjecture; H(1) already disproves the unrestricted claim.
+
+For any induced 2-regular set S in a cubic graph, let x_j count vertices outside S with j neighbours in S. Counting cut edges yields the elementary identity 2|S| − n = −x_0 + x_2 + 2x_3. In H(1), the 26 maximum sets have profiles (x_0,x_1,x_2,x_3) = (1,2,5,0) for 24 sets and (2,0,6,0) for 2 sets. In particular, these instances have no outside vertex with three neighbours in a maximum set. This is an observation about one labelled graph, not a theorem about the H(k) family or a claim of an original discovery. A next research question is whether this feature persists for H(k), and if so whether it follows from the existing proof or yields a useful structural characterization. Checking larger instances requires an algorithm that counts or excludes all optimum solutions, not just one witness.
+
+### A candidate structural question
+
+For H(k), the published theorem gives c_ind = n/2 + 2. Our computations suggest the following **unproved candidate property**: every maximum induced 2-regular set S in H(k) has x_3 = 0 (no outside vertex has all three neighbours in S). Its originality is unknown; the existing paper's state-based proof may already imply it. It concerns a special known family, not all cubic graphs, and would not by itself establish the general n/2 conjecture.
+
+`profile_h_family.py` enumerates all subsets of the published optimal size for k = 1, 2, 3; it finds respectively 26, 62, and 122 maximum sets, all with x_3 = 0. Detailed profiles are in `results/h_family_profiles.csv`. `search_h_profile.py` uses a separate constrained feasibility search for k = 1 through 10: for each outside vertex it forces all three neighbours into a set of the published optimum size, and searches exhaustively for a feasible set. No such set was found in these instances; results are in `results/h_profile_search.csv`. The constrained search has been checked against exhaustive enumeration on all simple graphs of order four and against H(1). Its negative results are implementation-dependent and have no independently checkable formal certificates. The optimum size is taken from the published theorem, not proved by this search.
+
+A useful next step is a rigorous proof or disproof for arbitrary k, starting from the published P/Q/R interface states and checking every possible tail configuration. Until then this is an experimental research question, not a new theorem or a verified originality claim.

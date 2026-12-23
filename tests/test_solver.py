@@ -1,6 +1,8 @@
 import unittest
 from itertools import combinations
 from exhaustive_small import cubic_graphs
+from explore_domination import analyze
+from axiom.target_search import find_target
 from axiom.families import diamond_necklace, h_graph
 from axiom.graphs import connected
 from axiom.graphs import from_edges, random_cubic
@@ -49,6 +51,30 @@ class TestSolver(unittest.TestCase):
         self.assertEqual(len(brute(h_graph(1))),12)
         with self.assertRaises(ValueError): diamond_necklace(1)
         with self.assertRaises(ValueError): h_graph(0)
+    def test_domination_exploration(self):
+        optimum,count,dom,gamma,witness,profiles=analyze(h_graph(1))
+        self.assertEqual((optimum,count,dom,gamma),(12,26,0,13))
+        self.assertEqual(dict(profiles),{(1,2,5,0):24,(2,0,6,0):2})
+        graph=h_graph(1); selected=set(witness)
+        self.assertEqual(len(selected),13)
+        self.assertTrue(all(len(graph[v]&selected)>=2 for v in selected))
+        self.assertTrue(all(graph[v]&selected for v in range(len(graph)) if v not in selected))
+    def test_target_search(self):
+        g=from_edges(4,[(i,j) for i in range(4) for j in range(i+1,4)])
+        self.assertIsNotNone(find_target(g,3,forced_out=[0]))
+        self.assertIsNone(find_target(g,4))
+        with self.assertRaises(ValueError): find_target(g,3,forced_in=[0],forced_out=[0])
+        edges=list(combinations(range(4),2))
+        for mask in range(1<<len(edges)):
+            graph=from_edges(4,[e for i,e in enumerate(edges) if mask>>i&1])
+            for vertex in range(4):
+                for target in range(5):
+                    expected=any(vertex not in subset and graph[vertex]<=set(subset) and valid(graph,list(subset)) for subset in combinations(range(4),target))
+                    actual=find_target(graph,target,forced_in=graph[vertex],forced_out=[vertex])
+                    self.assertEqual(actual is not None,expected)
+                    if actual is not None: self.assertTrue(valid(graph,actual))
+        for vertex in range(20):
+            self.assertIsNone(find_target(h_graph(1),12,forced_in=h_graph(1)[vertex],forced_out=[vertex]))
     def test_invalid(self):
         with self.assertRaises(ValueError): solve([{0}])
         self.assertFalse(valid([{1},{0}],[0,0]))

@@ -1,0 +1,11 @@
+k,n,target,vertices_checked,violating_vertices,witness
+1,20,12,20,0,null
+2,24,14,24,0,null
+3,28,16,28,0,null
+4,32,18,32,0,null
+5,36,20,36,0,null
+6,40,22,40,0,null
+7,44,24,44,0,null
+8,48,26,48,0,null
+9,52,28,52,0,null
+10,56,30,56,0,null
