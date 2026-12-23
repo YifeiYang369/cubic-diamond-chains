@@ -111,3 +111,15 @@ The [self-audit](docs/self_audit.md) separates the published assumptions, checke
 Lean now proves for every k ≥ 1 that the explicit graph in `lean/Graph.lean` has induced 2-regular optimum 2k+10 and bad-constrained optimum 2k+9, with constructions attaining both values. The development also proves vertex enumeration and graph symmetry, simplicity and cubic degree. See [the formal statement and trust boundary](docs/formal_proof.md), and run `python lean/check.py` using the pinned Lean toolchain. Earlier README sections describe historical intermediate stages; this section states the current verification scope.
 
 The model transcribes the published graph definition; its all-k identification with the published H(k) has not been formally compared to an independent formal specification. Lean and Python edge sets agree for k=1,...,5. Originality and independent human review remain open.
+
+## Generalization audit (December 2026)
+
+See [the H(k) model audit](docs/model_audit.md) and [generalization and
+literature notes](docs/generalization_and_literature.md). A 10-vertex connected
+triangle-free cubic graph has a maximum induced 2-regular set with a bad
+vertex even though its optimum is strictly below 3n/4. Reproduce the recorded
+examples and independent small-instance verification with
+`python explore_generalization.py`; the graph edges and witnesses are in
+`results/generalization_counterexamples.csv`. These are examples from fixed
+seeds, not an exhaustive census. The literature search does not establish
+novelty of the H(k) refinement.
