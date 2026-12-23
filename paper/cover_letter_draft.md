@@ -22,6 +22,8 @@ review the manuscript and confirm all required submission declarations,
 including any previous publication, concurrent consideration, conflicts,
 funding and availability of materials, before this letter is used.
 
-Yifei Yang  
-University of Toronto  
+Yifei Yang
+
+University of Toronto
+
 yif.yang@mail.utoronto.ca
