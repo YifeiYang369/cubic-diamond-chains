@@ -1,0 +1,7 @@
+{
+  "python": "3.15.0",
+  "implementation": "CPython",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "generator": "configuration model rejection, random.Random(seed)",
+  "samples_per_n": 10
+}
