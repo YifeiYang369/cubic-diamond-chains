@@ -93,3 +93,7 @@ A separate blockwise verifier (`verify_h_independent.py`) independently enumerat
 ## Round six: a case-based proof draft
 
 [The case-based note](docs/h_family_hand_proof.md) derives the same family-specific bound from the original paper's P/Q/R lemmas. It reduces all possible bad vertices to three tail positions, establishes the bound in each case and gives an explicit attaining set for every k ≥ 1. This is a draft for independent mathematical review; it depends on the published lemmas, and its originality or value beyond that paper has not been established. The explicit construction is tested for k = 1 through 10, while the argument in the note is intended for all k.
+
+## Round seven: self-audit and partial Lean verification
+
+The [self-audit](docs/self_audit.md) separates the published assumptions, checked tail cases, construction and remaining obligations. `lean/Axiom.lean`, pinned to Lean 4.8.0, proves all 11 tail cases and a general telescoping lemma under explicit hypotheses. The graph, prefix exclusion and attaining construction are not yet formalized, so this is not a complete Lean verification of the all-k theorem. See [Lean instructions](lean/README.md).
