@@ -1,4 +1,4 @@
-# cubic-diamond-chains
+# Diamond-Chain Extensions of Cubic Cores
 
 This project studies maximum induced 2-regular subgraphs of finite, simple, undirected cubic graphs. A vertex set S is feasible when every vertex has degree exactly 2 in G[S]. Thus G[S] may be a disjoint union of induced cycles; the empty set is also allowed. The maximum size of such a set is denoted by c_ind(G).
 
