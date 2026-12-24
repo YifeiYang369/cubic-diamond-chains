@@ -1,11 +1,9 @@
-# Cover letter draft — for author review
+# Cover letter
 
 Dear Editors,
 
 Please consider my manuscript, “An exact induced-cycle number for a family
-of cubic diamond chains,” for publication as a Note in *Discrete
-Mathematics*, subject to confirmation of the journal's available article
-types and requirements.
+of cubic diamond chains,” for publication as a Note in *Discrete Mathematics*.
 
 The manuscript gives an explicit infinite family of connected cubic graphs,
 determines the maximum size of an induced 2-regular vertex set in each graph,
@@ -16,11 +14,9 @@ computer-assisted and Lean verification boundaries. Code and supporting
 materials have been prepared for editorial and referee inspection.
 
 The work used OpenAI Codex in developing and checking code, exploring the
-argument and literature, and drafting text; the manuscript includes a draft
-disclosure that must be finalized by the author. The author must personally
-review the manuscript and confirm all required submission declarations,
-including any previous publication, concurrent consideration, conflicts,
-funding and availability of materials, before this letter is used.
+argument and literature, and drafting text; this use is disclosed in the
+manuscript. The work has not been publicly published or submitted to another
+journal. No funding or competing interests are reported.
 
 Yifei Yang
 

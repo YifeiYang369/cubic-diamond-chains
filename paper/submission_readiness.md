@@ -9,9 +9,9 @@ report.
 
 ## Checks completed
 
-* A draft PDF and its LaTeX source exist, with an English abstract, explicit
-  graph, result, computer-assisted argument and references. The paper is
-  explicitly marked as a working draft and is not a final submission version.
+* The manuscript PDF and its LaTeX source contain an English abstract,
+  explicit graph, result, computer-assisted argument and references. The
+  author subsequently stated that review was complete and requested submission.
 * On this review date `python paper/check_core.py` checked all 63,004 subsets
   of size at least 11 and found precisely the four listed maxima. The enhanced
   `python audit_research_note.py` checked the LaTeX edge list against the
@@ -33,18 +33,17 @@ report.
 
 ## Items to resolve before a truthful submission
 
-1. **Author's intellectual contribution and approval.** The author must
-   personally evaluate the mathematical argument, verify the citations and
-   code, edit the manuscript, and decide whether it represents their authentic
-   research contribution. Only the author can approve the final submission.
-2. **Disclosure.** The current disclosure is explicitly provisional. The
+1. **Author's intellectual contribution and approval.** The author stated
+   that review was complete and requested submission. The author remains
+   responsible for the final submission and its mathematical content.
+2. **Disclosure.** The manuscript reports use of OpenAI Codex, the areas of
+   assistance, the author's review, and that the complete historical model
+   version history is unavailable. The
    [Elsevier AI policy](https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals)
    requires a manuscript-preparation declaration describing the tools, purpose
    and author oversight, and a reproducible description of AI used in research
    methods, including version and developer where applicable. Record the
-   actual available tool/version history; do not invent details or assert
-   human review has happened. The current draft does not yet document that
-   history or completed author review.
+   actual available tool/version history without inventing details.
 3. **Supporting materials.** The proof depends on a finite computation.
    Determine the chosen journal's supported submission and
    access mechanism. The existing GitHub repository is private, so its URL
@@ -62,7 +61,7 @@ report.
 
 ## Outcome
 
-The result and draft are developed enough for serious submission preparation,
-but the current files should not be represented as a submission-ready final
-paper. None of the checks proves novelty or predicts editorial acceptance.
-No journal submission or public release was made in this review.
+The author subsequently reported completing submission to Discrete
+Mathematics. The manuscript identifier, submitted file versions, and journal
+receipt have not been independently verified in this workspace. None of the
+checks proves novelty or predicts acceptance.
